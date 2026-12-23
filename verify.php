@@ -28,7 +28,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirect('/login.php');
     }
     if ($action === 'resend') {
-        // Перевыдача не сбрасывает счётчик неверных кодов — обойти лимит попыток нельзя.
         auth_issue_code();
         flash_add('info', 'Сформирован новый код. Предыдущий код больше недействителен.');
         redirect('/verify.php');
@@ -62,7 +61,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             flash_add('error', 'Неверный код. Осталось попыток: ' . ((int) cfg('security.max_attempts', 3) - $fails) . '.');
             redirect('/verify.php');
         }
-        // Код использован — повторно применить его нельзя.
         unset($_SESSION['otp']);
         auth_finish_login($user);
         flash_add('success', 'Вы успешно авторизовались.');

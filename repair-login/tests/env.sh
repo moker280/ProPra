@@ -1,0 +1,5 @@
+# Значения параметров окружения для испытательного стенда.
+export REPAIR_DB_PASS=stand-password-2026
+export REPAIR_DATA_KEY=7f3c9a1e5b8d2046c1f0e9d8b7a6958473625140ffeeddccbbaa99887766554433
+export REPAIR_OTP_KEY=1b7e4c90ad35f268e0c91b7d4a6f8e2350c7d9b1a4e6f80213579bdf02468ace11
+export REPAIR_API_TOKEN=9b1deb4d3b7d4bad9bdd2b0d7b3dcb6d

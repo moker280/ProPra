@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor U as Сотрудник
+    participant L as login.php
+    participant V as verify.php
+    participant K as Ядро
+    participant D as База данных
+    U->>L: логин, пароль, изображение
+    L->>K: csrf_check, captcha_verify, auth_attempt
+    K->>D: учётная запись
+    K-->>L: пароль верен
+    L-->>U: переход на verify.php
+    U->>V: открытие страницы кода
+    V->>K: auth_issue_code
+    V-->>U: форма ввода кода
+    U->>V: шестизначный код
+    alt код верен
+        V->>K: auth_finish_login
+        V-->>U: вход выполнен
+    else код неверен
+        V->>D: счётчик ошибок
+        V->>K: log_action
+        V->>K: 3-я ошибка: auth_lock_user
+        V-->>U: сообщение об ошибке
+    end

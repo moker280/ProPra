@@ -1,0 +1,20 @@
+erDiagram
+    direction LR
+    users["users (сотрудники)"] {
+        int id PK
+        string login UK
+        string role
+        int is_locked
+        datetime lock_until
+        int code_fail_count
+    }
+    journal["журнал действий"] {
+        int id PK
+        int user_id FK
+        string action
+        string entity
+        int entity_id
+        json old_data
+        json new_data
+    }
+    users ||--o{ journal : "выполняет"
